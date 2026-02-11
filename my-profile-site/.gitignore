@@ -1,0 +1,33 @@
+# Claude Code settings
+.claude/
+
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Environment variables
+.env
+.env.local
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+.Spotlight-V100
+.Trashes
+
+# Build and dist
+dist/
+build/
+out/
+
+# Logs
+logs/
+*.log

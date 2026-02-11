@@ -4,21 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>이재성 | 백엔드 개발자</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-white dark:bg-gray-900 transition-colors duration-300">
     <!-- Navigation Bar -->
-    <nav class="fixed top-0 w-full bg-white dark:bg-gray-800 shadow-md z-50 transition-colors duration-300">
+    <nav class="glass-nav fixed top-0 w-full z-50 transition-colors duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
             <div class="text-2xl font-bold bg-gradient-to-r from-red-600 to-black bg-clip-text text-transparent">
                 JaeseongLee
             </div>
             <ul class="hidden md:flex space-x-8">
-                <li><a href="#about" class="nav-link text-gray-700 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 transition">소개</a></li>
-                <li><a href="#skills" class="nav-link text-gray-700 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 transition">기술</a></li>
-                <li><a href="#projects" class="nav-link text-gray-700 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 transition">프로젝트</a></li>
-                <li><a href="#contact" class="nav-link text-gray-700 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 transition">연락처</a></li>
+                <li><a href="#about" class="nav-link transition">소개</a></li>
+                <li><a href="#skills" class="nav-link transition">기술</a></li>
+                <li><a href="#projects" class="nav-link transition">프로젝트</a></li>
+                <li><a href="#contact" class="nav-link transition">연락처</a></li>
             </ul>
             <button id="theme-toggle" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 transition">
                 <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
@@ -32,10 +36,10 @@
     </nav>
 
     <!-- Hero Section -->
-    <section id="hero" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-50 to-white dark:from-gray-800 dark:to-gray-900 transition-colors duration-300">
+    <section id="hero" class="hero-gradient pt-32 pb-20 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
         <div class="max-w-6xl mx-auto flex flex-col items-center text-center">
             <div class="mb-8 animate-fade-in">
-                <div class="w-40 h-40 mx-auto rounded-full bg-gradient-to-br from-red-600 to-black p-1 mb-6">
+                <div class="profile-float w-40 h-40 mx-auto rounded-full bg-gradient-to-br from-red-600 to-black p-1 mb-6">
                     <div class="w-full h-full rounded-full bg-white dark:bg-gray-800 flex items-center justify-center">
                         <span class="text-6xl">👨‍💻</span>
                     </div>
@@ -51,7 +55,7 @@
                 확장 가능하고 효율적인 백엔드 시스템을 구축하는 것에 열정을 가지고 있습니다. 항상 배우고 새로운 기술을 탐색합니다.
             </p>
             <div class="flex gap-4">
-                <a href="#contact" class="px-8 py-3 bg-gradient-to-r from-red-600 to-red-700 text-white rounded-lg hover:shadow-lg hover:from-red-700 hover:to-red-800 transition transform hover:scale-105">
+                <a href="#contact" class="btn-glow px-8 py-3 bg-gradient-to-r from-red-600 to-red-700 text-white rounded-lg transition">
                     연락 받기
                 </a>
                 <a href="#projects" class="px-8 py-3 border-2 border-gray-300 dark:border-gray-600 text-gray-800 dark:text-white rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
@@ -62,22 +66,22 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-white transition-colors duration-300">
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-4xl font-bold mb-12 text-center text-gray-900 dark:text-gray-900">소개</h2>
+            <h2 class="text-4xl font-bold mb-12 text-center">소개</h2>
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div>
-                    <p class="text-lg text-gray-700 dark:text-gray-700 mb-6">
+                    <p class="text-lg mb-6 leading-relaxed">
                         저는 컴퓨터 과학 기초가 탄탄한 백엔드 개발자입니다. 현재는 최신 기술을 사용하여 강력하고 확장 가능한 웹 애플리케이션을 구축하는 데 집중하고 있습니다.
                     </p>
-                    <p class="text-lg text-gray-700 dark:text-gray-700 mb-6">
+                    <p class="text-lg mb-6 leading-relaxed">
                         소프트웨어 개발 여정에서 깨끗한 코드, 효율적인 알고리즘, 사용자 중심 디자인의 중요성을 배웠습니다. 복잡한 문제를 해결하고 재능 있는 팀과 협력하는 것을 즐깁니다.
                     </p>
-                    <p class="text-lg text-gray-700 dark:text-gray-700">
+                    <p class="text-lg leading-relaxed">
                         코딩을 하지 않을 때는 새로운 기술을 탐색하거나, 오픈소스 프로젝트에 기여하거나, 새로운 프레임워크를 배우고 있습니다.
                     </p>
                 </div>
-                <div class="bg-gradient-to-br from-red-600 to-black rounded-lg p-8 text-white">
+                <div class="bg-gradient-to-br from-red-600 to-black rounded-lg p-8 shadow-xl">
                     <h3 class="text-2xl font-bold mb-6">주요 정보</h3>
                     <ul class="space-y-4">
                         <li class="flex items-start">
@@ -107,14 +111,14 @@
     </section>
 
     <!-- Skills Section -->
-    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-100 transition-colors duration-300">
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-4xl font-bold mb-12 text-center text-gray-900 dark:text-gray-900">기술 & 스택</h2>
+            <h2 class="text-4xl font-bold mb-12 text-center">기술 & 스택</h2>
 
             <div class="grid md:grid-cols-3 gap-8">
                 <!-- Backend -->
-                <div class="bg-white dark:bg-gray-200 rounded-lg p-8 shadow-md hover:shadow-lg transition">
-                    <h3 class="text-2xl font-bold mb-6 text-gray-900 dark:text-gray-900">백엔드</h3>
+                <div class="glass-card rounded-lg p-8">
+                    <h3 class="text-2xl font-bold mb-6">백엔드</h3>
                     <div class="flex flex-wrap gap-3">
                         <span class="skill-badge">Spring</span>
                         <span class="skill-badge">Java</span>
@@ -124,8 +128,8 @@
                 </div>
 
                 <!-- Database -->
-                <div class="bg-white dark:bg-gray-200 rounded-lg p-8 shadow-md hover:shadow-lg transition">
-                    <h3 class="text-2xl font-bold mb-6 text-gray-900 dark:text-gray-900">데이터베이스</h3>
+                <div class="glass-card rounded-lg p-8">
+                    <h3 class="text-2xl font-bold mb-6">데이터베이스</h3>
                     <div class="flex flex-wrap gap-3">
                         <span class="skill-badge">MySQL</span>
                         <span class="skill-badge">PostgreSQL</span>
@@ -135,8 +139,8 @@
                 </div>
 
                 <!-- Languages & Tools -->
-                <div class="bg-white dark:bg-gray-200 rounded-lg p-8 shadow-md hover:shadow-lg transition">
-                    <h3 class="text-2xl font-bold mb-6 text-gray-900 dark:text-gray-900">언어 & 도구</h3>
+                <div class="glass-card rounded-lg p-8">
+                    <h3 class="text-2xl font-bold mb-6">언어 & 도구</h3>
                     <div class="flex flex-wrap gap-3">
                         <span class="skill-badge">C++</span>
                         <span class="skill-badge">HTML</span>
@@ -147,43 +151,43 @@
             </div>
 
             <!-- Proficiency Level -->
-            <div class="mt-12 bg-white dark:bg-gray-200 rounded-lg p-8 shadow-md">
-                <h3 class="text-2xl font-bold mb-8 text-gray-900 dark:text-gray-900">숙련도</h3>
+            <div class="mt-12 glass-card rounded-lg p-8">
+                <h3 class="text-2xl font-bold mb-8">숙련도</h3>
                 <div class="space-y-6">
                     <div>
                         <div class="flex justify-between mb-2">
-                            <span class="font-semibold text-gray-900 dark:text-gray-900">Spring Framework</span>
-                            <span class="text-red-600 dark:text-red-600">90%</span>
+                            <span class="font-semibold">Spring Framework</span>
+                            <span class="font-bold text-red-600">90%</span>
                         </div>
-                        <div class="w-full bg-gray-200 dark:bg-gray-300 rounded-full h-3">
-                            <div class="bg-gradient-to-r from-red-600 to-black h-3 rounded-full" style="width: 90%"></div>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="flex justify-between mb-2">
-                            <span class="font-semibold text-gray-900 dark:text-gray-900">데이터베이스 설계</span>
-                            <span class="text-red-600 dark:text-red-600">85%</span>
-                        </div>
-                        <div class="w-full bg-gray-200 dark:bg-gray-300 rounded-full h-3">
-                            <div class="bg-gradient-to-r from-red-600 to-black h-3 rounded-full" style="width: 85%"></div>
+                        <div class="w-full bg-gray-300 dark:bg-gray-600 rounded-full h-3">
+                            <div class="progress-bar h-3 rounded-full transition-all duration-1000" style="width: 90%"></div>
                         </div>
                     </div>
                     <div>
                         <div class="flex justify-between mb-2">
-                            <span class="font-semibold text-gray-900 dark:text-gray-900">C++</span>
-                            <span class="text-red-600 dark:text-red-600">80%</span>
+                            <span class="font-semibold">데이터베이스 설계</span>
+                            <span class="font-bold text-red-600">85%</span>
                         </div>
-                        <div class="w-full bg-gray-200 dark:bg-gray-300 rounded-full h-3">
-                            <div class="bg-gradient-to-r from-red-600 to-black h-3 rounded-full" style="width: 80%"></div>
+                        <div class="w-full bg-gray-300 dark:bg-gray-600 rounded-full h-3">
+                            <div class="progress-bar h-3 rounded-full transition-all duration-1000" style="width: 85%"></div>
                         </div>
                     </div>
                     <div>
                         <div class="flex justify-between mb-2">
-                            <span class="font-semibold text-gray-900 dark:text-gray-900">프론트엔드 (HTML/CSS/JS)</span>
-                            <span class="text-red-600 dark:text-red-600">75%</span>
+                            <span class="font-semibold">C++</span>
+                            <span class="font-bold text-red-600">80%</span>
                         </div>
-                        <div class="w-full bg-gray-200 dark:bg-gray-300 rounded-full h-3">
-                            <div class="bg-gradient-to-r from-red-600 to-black h-3 rounded-full" style="width: 75%"></div>
+                        <div class="w-full bg-gray-300 dark:bg-gray-600 rounded-full h-3">
+                            <div class="progress-bar h-3 rounded-full transition-all duration-1000" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-semibold">프론트엔드 (HTML/CSS/JS)</span>
+                            <span class="font-bold text-red-600">75%</span>
+                        </div>
+                        <div class="w-full bg-gray-300 dark:bg-gray-600 rounded-full h-3">
+                            <div class="progress-bar h-3 rounded-full transition-all duration-1000" style="width: 75%"></div>
                         </div>
                     </div>
                 </div>
@@ -192,66 +196,66 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-white transition-colors duration-300">
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-4xl font-bold mb-12 text-center text-gray-900 dark:text-gray-900">주요 프로젝트</h2>
+            <h2 class="text-4xl font-bold mb-12 text-center">주요 프로젝트</h2>
 
             <div class="grid md:grid-cols-3 gap-8">
                 <!-- Project 1 -->
-                <div class="project-card bg-white dark:bg-gray-100 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition">
+                <div class="project-card glass-card rounded-lg overflow-hidden">
                     <div class="h-40 bg-gradient-to-br from-red-600 to-red-800 relative overflow-hidden">
-                        <div class="absolute inset-0 flex items-center justify-center text-white text-5xl">📚</div>
+                        <div class="project-emoji absolute inset-0 flex items-center justify-center text-white text-5xl">📚</div>
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-gray-900">도서관 관리 시스템</h3>
-                        <p class="text-gray-600 dark:text-gray-700 mb-4">
+                        <h3 class="text-xl font-bold mb-2">도서관 관리 시스템</h3>
+                        <p class="mb-4 leading-relaxed opacity-90">
                             Spring Boot와 MySQL로 구축한 종합 도서관 관리 시스템입니다. 도서 추적, 사용자 관리, 대출 기록 기능을 포함합니다.
                         </p>
                         <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs bg-red-100 dark:bg-red-200 text-red-800 dark:text-red-900 px-3 py-1 rounded-full">Spring Boot</span>
-                            <span class="text-xs bg-blue-100 dark:bg-blue-200 text-blue-800 dark:text-blue-900 px-3 py-1 rounded-full">MySQL</span>
+                            <span class="text-xs bg-red-100 text-red-800 px-3 py-1 rounded-full font-semibold">Spring Boot</span>
+                            <span class="text-xs bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-semibold">MySQL</span>
                         </div>
-                        <a href="#" class="inline-block text-red-600 dark:text-red-700 hover:text-red-700 dark:hover:text-red-800 font-semibold">
+                        <a href="#" class="inline-block text-red-600 hover:text-red-700 font-bold transition">
                             프로젝트 보기 →
                         </a>
                     </div>
                 </div>
 
                 <!-- Project 2 -->
-                <div class="project-card bg-white dark:bg-gray-100 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition">
+                <div class="project-card glass-card rounded-lg overflow-hidden">
                     <div class="h-40 bg-gradient-to-br from-blue-600 to-blue-800 relative overflow-hidden">
-                        <div class="absolute inset-0 flex items-center justify-center text-white text-5xl">🛒</div>
+                        <div class="project-emoji absolute inset-0 flex items-center justify-center text-white text-5xl">🛒</div>
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-gray-900">전자상거래 플랫폼</h3>
-                        <p class="text-gray-600 dark:text-gray-700 mb-4">
+                        <h3 class="text-xl font-bold mb-2">전자상거래 플랫폼</h3>
+                        <p class="mb-4 leading-relaxed opacity-90">
                             제품 카탈로그, 장바구니, 결제 통합, 주문 관리 시스템을 갖춘 풀스택 전자상거래 솔루션입니다.
                         </p>
                         <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs bg-green-100 dark:bg-green-200 text-green-800 dark:text-green-900 px-3 py-1 rounded-full">Spring</span>
-                            <span class="text-xs bg-purple-100 dark:bg-purple-200 text-purple-800 dark:text-purple-900 px-3 py-1 rounded-full">React</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-3 py-1 rounded-full font-semibold">Spring</span>
+                            <span class="text-xs bg-purple-100 text-purple-800 px-3 py-1 rounded-full font-semibold">React</span>
                         </div>
-                        <a href="#" class="inline-block text-red-600 dark:text-red-700 hover:text-red-700 dark:hover:text-red-800 font-semibold">
+                        <a href="#" class="inline-block text-red-600 hover:text-red-700 font-bold transition">
                             프로젝트 보기 →
                         </a>
                     </div>
                 </div>
 
                 <!-- Project 3 -->
-                <div class="project-card bg-white dark:bg-gray-100 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition">
+                <div class="project-card glass-card rounded-lg overflow-hidden">
                     <div class="h-40 bg-gradient-to-br from-purple-600 to-purple-800 relative overflow-hidden">
-                        <div class="absolute inset-0 flex items-center justify-center text-white text-5xl">💬</div>
+                        <div class="project-emoji absolute inset-0 flex items-center justify-center text-white text-5xl">💬</div>
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-gray-900">채팅 애플리케이션</h3>
-                        <p class="text-gray-600 dark:text-gray-700 mb-4">
+                        <h3 class="text-xl font-bold mb-2">채팅 애플리케이션</h3>
+                        <p class="mb-4 leading-relaxed opacity-90">
                             WebSocket 지원, 사용자 인증, 메시지 기록 및 입력 중 표시 기능을 갖춘 실시간 채팅 애플리케이션입니다.
                         </p>
                         <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs bg-red-100 dark:bg-red-200 text-red-800 dark:text-red-900 px-3 py-1 rounded-full">WebSocket</span>
-                            <span class="text-xs bg-yellow-100 dark:bg-yellow-200 text-yellow-800 dark:text-yellow-900 px-3 py-1 rounded-full">Java</span>
+                            <span class="text-xs bg-red-100 text-red-800 px-3 py-1 rounded-full font-semibold">WebSocket</span>
+                            <span class="text-xs bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full font-semibold">Java</span>
                         </div>
-                        <a href="#" class="inline-block text-red-600 dark:text-red-700 hover:text-red-700 dark:hover:text-red-800 font-semibold">
+                        <a href="#" class="inline-block text-red-600 hover:text-red-700 font-bold transition">
                             프로젝트 보기 →
                         </a>
                     </div>
@@ -261,57 +265,57 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-100 transition-colors duration-300">
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-4xl font-bold mb-12 text-center text-gray-900 dark:text-gray-900">연락 받기</h2>
+            <h2 class="text-4xl font-bold mb-12 text-center">연락 받기</h2>
 
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div>
-                    <p class="text-lg text-gray-700 dark:text-gray-700 mb-6">
+                    <p class="text-lg mb-6 leading-relaxed">
                         새로운 프로젝트와 기회에 대해 항상 궁금합니다. 협력하고 싶거나 인사하고 싶으시면 편하게 연락 주세요!
                     </p>
                     <div class="space-y-4">
                         <div class="flex items-center">
-                            <div class="w-12 h-12 bg-gradient-to-r from-red-600 to-black rounded-lg flex items-center justify-center text-white mr-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-red-600 to-black rounded-lg flex items-center justify-center text-white mr-4 shadow-lg">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                                 </svg>
                             </div>
                             <div>
-                                <p class="text-sm text-gray-600 dark:text-gray-700">이메일</p>
-                                <a href="mailto:jaeseong@example.com" class="text-lg font-semibold text-gray-900 dark:text-gray-900 hover:text-red-600 dark:hover:text-red-600">jaeseong@example.com</a>
+                                <p class="text-sm opacity-75 font-medium">이메일</p>
+                                <a href="mailto:jaeseong@example.com" class="text-lg font-bold hover:text-red-600 transition">jaeseong@example.com</a>
                             </div>
                         </div>
                         <div class="flex items-center">
-                            <div class="w-12 h-12 bg-gradient-to-r from-red-600 to-black rounded-lg flex items-center justify-center text-white mr-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-red-600 to-black rounded-lg flex items-center justify-center text-white mr-4 shadow-lg">
                                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                                     <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
                                 </svg>
                             </div>
                             <div>
-                                <p class="text-sm text-gray-600 dark:text-gray-700">GitHub</p>
-                                <a href="https://github.com" class="text-lg font-semibold text-gray-900 dark:text-gray-900 hover:text-red-600 dark:hover:text-red-600">github.com/jaeseong</a>
+                                <p class="text-sm opacity-75 font-medium">GitHub</p>
+                                <a href="https://github.com" class="text-lg font-bold hover:text-red-600 transition">github.com/jaeseong</a>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-gray-200 rounded-lg p-8 shadow-md">
-                    <h3 class="text-2xl font-bold mb-6 text-gray-900 dark:text-gray-900">메시지 보내기</h3>
+                <div class="glass-card rounded-lg p-8">
+                    <h3 class="text-2xl font-bold mb-6">메시지 보내기</h3>
                     <form id="contact-form" class="space-y-4">
                         <div>
-                            <label for="name" class="block text-sm font-semibold text-gray-700 dark:text-gray-700 mb-2">이름</label>
-                            <input type="text" id="name" name="name" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-400 rounded-lg bg-white dark:bg-gray-50 text-gray-900 dark:text-gray-900 focus:outline-none focus:border-red-600 dark:focus:border-red-600">
+                            <label for="name" class="block text-sm font-bold mb-2">이름</label>
+                            <input type="text" id="name" name="name" required class="glass-input w-full px-4 py-3 rounded-lg focus:outline-none font-medium">
                         </div>
                         <div>
-                            <label for="email" class="block text-sm font-semibold text-gray-700 dark:text-gray-700 mb-2">이메일</label>
-                            <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-400 rounded-lg bg-white dark:bg-gray-50 text-gray-900 dark:text-gray-900 focus:outline-none focus:border-red-600 dark:focus:border-red-600">
+                            <label for="email" class="block text-sm font-bold mb-2">이메일</label>
+                            <input type="email" id="email" name="email" required class="glass-input w-full px-4 py-3 rounded-lg focus:outline-none font-medium">
                         </div>
                         <div>
-                            <label for="message" class="block text-sm font-semibold text-gray-700 dark:text-gray-700 mb-2">메시지</label>
-                            <textarea id="message" name="message" rows="4" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-400 rounded-lg bg-white dark:bg-gray-50 text-gray-900 dark:text-gray-900 focus:outline-none focus:border-red-600 dark:focus:border-red-600"></textarea>
+                            <label for="message" class="block text-sm font-bold mb-2">메시지</label>
+                            <textarea id="message" name="message" rows="4" required class="glass-input w-full px-4 py-3 rounded-lg focus:outline-none font-medium"></textarea>
                         </div>
-                        <button type="submit" class="w-full px-6 py-3 bg-gradient-to-r from-red-600 to-black text-white font-semibold rounded-lg hover:shadow-lg hover:from-red-700 hover:to-gray-900 transition transform hover:scale-105">
+                        <button type="submit" class="btn-glow w-full px-6 py-3 bg-gradient-to-r from-red-600 to-black text-white font-bold rounded-lg transition">
                             메시지 보내기
                         </button>
                     </form>

@@ -4,11 +4,162 @@
     --primary-color: #dc2626;
     --secondary-color: #000000;
     --accent-color: #f87171;
+    --glass-bg-light: rgba(255, 255, 255, 0.3);
+    --glass-bg-dark: rgba(17, 24, 39, 0.3);
+    --glass-border-light: rgba(255, 255, 255, 0.2);
+    --glass-border-dark: rgba(255, 255, 255, 0.1);
+    --shadow-red: rgba(220, 38, 38, 0.2);
+    --glow-red: rgba(220, 38, 38, 0.6);
+
+    /* 텍스트 색상 (가독성 최적화) */
+    --text-primary-light: #1a1a1a;
+    --text-secondary-light: #4a4a4a;
+    --text-primary-dark: #f5f5f5;
+    --text-secondary-dark: #d4d4d4;
+    --text-on-red: #ffffff;
+    --text-on-glass-light: #2d3748;
+    --text-on-glass-dark: #f7fafc;
+}
+
+/* 글꼴 설정 */
+body {
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text-primary-light);
+}
+
+.dark body {
+    color: var(--text-primary-dark);
+}
+
+/* 제목 글꼴 (더 굵고 임팩트 있게) */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', 'Noto Sans KR', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary-light);
+}
+
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    color: var(--text-primary-dark);
+}
+
+/* Hero 섹션 텍스트 (흰색으로 명확하게) */
+#hero h1,
+#hero p,
+#hero .text-xl,
+#hero .text-lg {
+    color: #ffffff !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+#hero #typing-text {
+    background: linear-gradient(135deg, #ffffff 0%, #fecaca 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+    text-shadow: none;
 }
 
 /* Smooth Scrolling */
 html {
     scroll-behavior: smooth;
+}
+
+/* 글라스모피즘 카드 */
+.glass-card {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: translateZ(0);
+    will-change: transform, box-shadow;
+    color: var(--text-on-glass-light);
+}
+
+.dark .glass-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    color: var(--text-on-glass-dark);
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 15px 40px 0 var(--shadow-red);
+    transform: translateY(-5px) translateZ(0);
+}
+
+.dark .glass-card:hover {
+    background: rgba(30, 41, 59, 0.75);
+}
+
+/* 글라스 카드 내부 텍스트 */
+.glass-card h3,
+.glass-card p,
+.glass-card span {
+    color: inherit;
+}
+
+.glass-card h3 {
+    font-weight: 700;
+}
+
+/* 글라스모피즘 인풋 */
+.glass-input {
+    background: rgba(255, 255, 255, 0.5) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border-light) !important;
+    transition: all 0.3s ease;
+}
+
+.dark .glass-input {
+    background: rgba(17, 24, 39, 0.5) !important;
+    border: 1px solid var(--glass-border-dark) !important;
+}
+
+.glass-input:focus {
+    background: rgba(255, 255, 255, 0.6) !important;
+    box-shadow: 0 0 0 3px var(--shadow-red), 0 5px 15px 0 rgba(0, 0, 0, 0.1) !important;
+    transform: translateY(-2px);
+}
+
+.dark .glass-input:focus {
+    background: rgba(17, 24, 39, 0.6) !important;
+}
+
+/* Navigation Bar 글라스 효과 */
+.glass-nav {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.1);
+}
+
+.dark .glass-nav {
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Navigation 링크 색상 */
+.glass-nav .nav-link {
+    color: var(--text-primary-light);
+    font-weight: 600;
+}
+
+.dark .glass-nav .nav-link {
+    color: var(--text-primary-dark);
+}
+
+.glass-nav .nav-link:hover {
+    color: var(--primary-color);
+}
+
+.dark .glass-nav .nav-link:hover {
+    color: #f87171;
 }
 
 /* Animation for fade in */
@@ -27,31 +178,164 @@ html {
     animation: fadeIn 0.8s ease-out;
 }
 
+/* Hero 배경 그라데이션 애니메이션 */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.hero-gradient {
+    background: linear-gradient(-45deg, #dc2626, #000000, #7f1d1d, #991b1b);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+/* 프로필 이미지 Float 애니메이션 */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.profile-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.profile-float:hover {
+    animation-play-state: paused;
+    transform: rotate(5deg) scale(1.05);
+}
+
+/* Shimmer 효과 */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+/* 슬라이드 애니메이션 */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.8s ease-out;
+}
+
+.slide-in-right {
+    animation: slideInRight 0.8s ease-out;
+}
+
+.scale-in {
+    animation: scaleIn 0.8s ease-out;
+}
+
+/* Glow Pulse 애니메이션 */
+@keyframes glowPulse {
+    0%, 100% {
+        box-shadow: 0 0 20px var(--glow-red), 0 0 40px var(--glow-red);
+    }
+    50% {
+        box-shadow: 0 0 30px var(--glow-red), 0 0 60px var(--glow-red);
+    }
+}
+
 /* Skill Badge Styling */
 .skill-badge {
+    position: relative;
     display: inline-block;
-    background: linear-gradient(135deg, #fecaca 0%, #fda4af 100%);
-    color: #991b1b;
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    color: #ffffff;
     padding: 0.5rem 1rem;
     border-radius: 9999px;
     font-size: 0.875rem;
-    font-weight: 600;
-    transition: all 0.3s ease;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    overflow: hidden;
+}
+
+.skill-badge::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: rotate(45deg);
+    transition: all 0.6s ease;
 }
 
 .dark .skill-badge {
-    background: linear-gradient(135deg, #fda4af 0%, #fb7185 100%);
-    color: #7f1d1d;
+    background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
+    color: #ffffff;
 }
 
 .skill-badge:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+    transform: rotateX(15deg) scale(1.1) translateZ(10px);
+    box-shadow: 0 10px 30px rgba(220, 38, 38, 0.5), 0 0 25px var(--glow-red);
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+}
+
+.dark .skill-badge:hover {
+    background: linear-gradient(135deg, #fca5a5 0%, #ef4444 100%);
+}
+
+.skill-badge:hover::before {
+    left: 150%;
 }
 
 /* Project Card Animations */
 .project-card {
+    position: relative;
     transition: all 0.3s ease;
+    transform-style: preserve-3d;
+    perspective: 1000px;
 }
 
 .project-card:hover {
@@ -60,6 +344,15 @@ html {
 
 .project-card:hover .h-40 {
     animation: slideDown 0.3s ease;
+}
+
+.project-card.tilt-active {
+    transform-style: preserve-3d;
+}
+
+.project-card .project-emoji {
+    transition: transform 0.3s ease;
+    will-change: transform;
 }
 
 @keyframes slideDown {
@@ -79,13 +372,34 @@ html {
     from {
         width: 0;
     }
-    to {
-        width: 100%;
-    }
 }
 
 .progress-bar {
-    animation: progressLoad 1.5s ease-out;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, #dc2626 0%, #7f1d1d 100%);
+    animation: progressLoad 2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.progress-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    animation: shimmer 2s infinite;
+}
+
+/* 프로그레스 바 라벨 색상 */
+.progress-bar + div span {
+    font-weight: 600;
 }
 
 /* Smooth Link Transitions */
@@ -127,10 +441,11 @@ input:focus, textarea:focus {
     box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
 }
 
-/* Button Ripple Effect */
+/* Button Ripple Effect & Glow */
 button {
     position: relative;
     overflow: hidden;
+    transition: all 0.3s ease;
 }
 
 button::before {
@@ -141,14 +456,33 @@ button::before {
     width: 0;
     height: 0;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.4);
     transform: translate(-50%, -50%);
     transition: width 0.6s, height 0.6s;
+    z-index: 0;
 }
 
 button:active::before {
     width: 300px;
     height: 300px;
+}
+
+.btn-glow {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.btn-glow:hover {
+    box-shadow:
+        0 0 20px var(--glow-red),
+        0 0 40px var(--glow-red),
+        0 0 60px var(--shadow-red),
+        0 10px 30px rgba(0, 0, 0, 0.3);
+    transform: scale(1.05) translateY(-2px);
+}
+
+.btn-glow:active {
+    transform: scale(0.98);
 }
 
 /* Responsive Typography */
@@ -167,12 +501,77 @@ button:active::before {
     }
 }
 
+/* 커스텀 커서 */
+.custom-cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: all 0.1s ease;
+    transform: translate(-50%, -50%);
+}
+
+.cursor-glow {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, var(--glow-red) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.2s ease;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+}
+
+.custom-cursor.hover-active {
+    width: 40px;
+    height: 40px;
+    background: var(--shadow-red);
+}
+
+/* 그림자 레이어링 */
+.shadow-layer-1 {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-layer-2 {
+    box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.1),
+        0 10px 15px rgba(220, 38, 38, 0.1);
+}
+
+.shadow-layer-3 {
+    box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.1),
+        0 10px 15px rgba(220, 38, 38, 0.1),
+        0 20px 25px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-layer-4 {
+    box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.1),
+        0 10px 15px rgba(220, 38, 38, 0.15),
+        0 20px 25px rgba(0, 0, 0, 0.15),
+        0 30px 40px rgba(220, 38, 38, 0.2);
+}
+
 /* Accessibility - Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-    * {
+    *,
+    *::before,
+    *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .custom-cursor,
+    .cursor-glow {
+        display: none !important;
     }
 }
 
@@ -196,4 +595,126 @@ button:active::before {
 
 ::-webkit-scrollbar-thumb:hover {
     background: linear-gradient(180deg, #991b1b 0%, #1f2937 100%);
+}
+
+/* 브라우저 호환성 폴백 */
+@supports not (backdrop-filter: blur(10px)) {
+    .glass-card,
+    .glass-input,
+    .glass-nav {
+        background: rgba(255, 255, 255, 0.95);
+    }
+
+    .dark .glass-card,
+    .dark .glass-input,
+    .dark .glass-nav {
+        background: rgba(17, 24, 39, 0.95);
+    }
+}
+
+/* GPU 가속 최적화 */
+.gpu-accelerated {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform;
+}
+
+/* 섹션별 배경 및 텍스트 색상 */
+section {
+    position: relative;
+}
+
+/* About 섹션 (밝은 배경) */
+#about {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.dark #about {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+#about h2,
+#about h3,
+#about p,
+#about span {
+    color: var(--text-primary-light);
+}
+
+.dark #about h2,
+.dark #about h3,
+.dark #about p,
+.dark #about span {
+    color: var(--text-primary-dark);
+}
+
+/* Skills 섹션 (중간 톤 배경) */
+#skills {
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+}
+
+.dark #skills {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+}
+
+#skills h2,
+#skills h3 {
+    color: var(--text-primary-light);
+}
+
+.dark #skills h2,
+.dark #skills h3 {
+    color: var(--text-primary-dark);
+}
+
+/* Projects 섹션 (밝은 배경) */
+#projects {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+}
+
+.dark #projects {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+#projects h2,
+#projects h3,
+#projects p {
+    color: var(--text-primary-light);
+}
+
+.dark #projects h2,
+.dark #projects h3,
+.dark #projects p {
+    color: var(--text-primary-dark);
+}
+
+/* Contact 섹션 (중간 톤 배경) */
+#contact {
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+}
+
+.dark #contact {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+}
+
+#contact h2,
+#contact p,
+#contact label {
+    color: var(--text-primary-light);
+}
+
+.dark #contact h2,
+.dark #contact p,
+.dark #contact label {
+    color: var(--text-primary-dark);
+}
+
+/* About 섹션의 빨강/검정 그라데이션 카드 텍스트는 항상 흰색 */
+#about .bg-gradient-to-br {
+    color: #ffffff !important;
+}
+
+#about .bg-gradient-to-br h3,
+#about .bg-gradient-to-br li,
+#about .bg-gradient-to-br span {
+    color: #ffffff !important;
 }
